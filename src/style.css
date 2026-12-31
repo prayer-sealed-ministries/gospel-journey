@@ -1,3 +1,26 @@
+/* Served from this site, so the pages keep their look offline and no request goes to a font service. */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/cinzel-v26-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-v15-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
   --bg: #0d1b2a;
@@ -1094,13 +1117,32 @@ textarea::placeholder {
 
 .crisis-note {
   margin: 1.6rem 0;
-  padding: 0.2rem 1.2rem;
+  padding: 1.1rem 1.2rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-soft);
   background: rgba(8, 19, 31, 0.6);
 }
 
-.crisis-note a {
+.crisis-note p {
+  max-width: 74ch;
+  margin: 0 0 0.6rem;
+}
+
+.crisis-note .crisis-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.crisis-note p:last-child {
+  margin-bottom: 0;
+}
+
+.crisis-actions .button {
+  min-width: 9rem;
+}
+
+.crisis-note p:not(.crisis-actions) a {
   color: var(--accent-hover);
   font-weight: 600;
 }
@@ -1111,6 +1153,39 @@ textarea::placeholder {
 
 .contact-email {
   overflow-wrap: anywhere;
+}
+
+/* Add to Your Phone, and the offline page */
+.step-cards {
+  display: grid;
+  gap: 1.35rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.step-cards ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.step-cards li + li {
+  margin-top: 0.7rem;
+}
+
+.saved-pages {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.2rem;
+}
+
+.saved-pages ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-pages a {
+  display: inline-block;
+  padding: 0.45rem 0;
 }
 
 /* Last step of the Journey: the invitation */
@@ -1360,6 +1435,14 @@ html:not(.js) .menu-button {
     grid-column: 1 / -1;
   }
 
+  .step-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .saved-pages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .footer-links {
     grid-template-rows: repeat(5, auto);
     grid-auto-columns: max-content;
@@ -1491,6 +1574,11 @@ html:not(.js) .menu-button {
   .hero-actions .button,
   .step-actions .button {
     width: 100%;
+  }
+
+  .crisis-actions .button {
+    flex: 1;
+    min-width: 0;
   }
 
   .scarlet-timeline {

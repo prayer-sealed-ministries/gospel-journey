@@ -42,7 +42,7 @@ export const TOPICS: Topic[] = [
     prayer:
       'Lord Jesus, You know what I have done, and I am finished hiding it. I believe You died for my sins and rose again. Please forgive me and make me clean. I trust You. Amen.',
     relatedStoryId: 'prodigal-son',
-    crisisHelp: 'end',
+    showCrisisHelp: true,
   },
   {
     id: 'what-happens-when-i-die',
@@ -84,7 +84,7 @@ export const TOPICS: Topic[] = [
     prayer:
       'Lord Jesus, I am afraid of dying. You died for my sins, and You are alive. I trust You with my life and with my death. Please forgive me, and give me Your eternal life. Amen.',
     relatedStoryId: 'thief-on-the-cross',
-    crisisHelp: 'top',
+    showCrisisHelp: true,
   },
   {
     id: 'i-lost-someone-i-love',
@@ -127,7 +127,7 @@ export const TOPICS: Topic[] = [
     prayer:
       'Lord, it hurts, and I do not understand. You wept at a grave, so I know You understand me. Please stay close to me today. Help me to trust You with the one I lost, and with myself. Amen.',
     relatedStoryId: 'empty-tomb',
-    crisisHelp: 'top',
+    showCrisisHelp: true,
   },
   {
     id: 'does-anyone-see-me',
@@ -169,7 +169,7 @@ export const TOPICS: Topic[] = [
     prayer:
       'God, You see me. Thank You that I do not have to explain myself to You. Jesus, I want to know You, and not only know about You. Come close to me, and lead me to people who love You. Amen.',
     relatedStoryId: 'woman-at-the-well',
-    crisisHelp: 'top',
+    showCrisisHelp: true,
   },
   {
     id: 'where-is-god-when-i-hurt',
@@ -211,7 +211,7 @@ export const TOPICS: Topic[] = [
     prayer:
       'Lord Jesus, I am hurting, and I do not know why. You know what pain is. I am not asking for all the answers today. I am asking for You. Hold on to me. Amen.',
     relatedStoryId: 'thief-on-the-cross',
-    crisisHelp: 'top',
+    showCrisisHelp: true,
   },
   {
     id: 'did-jesus-really-rise',
@@ -267,6 +267,6 @@ export const TOPICS: Topic[] = [
     prayer:
       'Jesus, I am not sure about all of this. If You are alive, I want to know. Show me the truth, and give me the courage to follow it. Amen.',
     relatedStoryId: 'doubting-thomas',
-    crisisHelp: 'none',
+    showCrisisHelp: false,
   },
 ];

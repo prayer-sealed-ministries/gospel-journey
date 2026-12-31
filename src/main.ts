@@ -249,6 +249,35 @@ function setupShareButtons(): void {
   });
 }
 
+/** Saves the pages on the visitor's own device for offline reading. See service-worker.js. */
+function setupOfflineReading(): void {
+  // Some browsers show their own install banner. We only offer the Add to Your Phone page.
+  window.addEventListener('beforeinstallprompt', (event) => event.preventDefault());
+
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
+    return;
+  }
+  const register = () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {
+      // Private windows and some settings do not allow it; the site works the same online.
+    });
+  };
+  if (document.readyState === 'complete') {
+    register();
+  } else {
+    window.addEventListener('load', register);
+  }
+
+  const status = document.querySelector<HTMLElement>('#offline-status');
+  if (status) {
+    status.textContent = 'Saving the pages on this device...';
+    void navigator.serviceWorker.ready.then(() => {
+      status.textContent = 'Every page is now saved on this device. You can read without the internet.';
+    });
+  }
+}
+
+setupOfflineReading();
 setupMenu();
 setupJourney();
 setupReadingPlan();

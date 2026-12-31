@@ -50,6 +50,8 @@ npm run build
 - `src/render.ts` turns that id into the full page **at build time**, through the plugin in `vite.config.ts`. Pages are complete without JavaScript, so search engines and link previews can read them.
 - `src/main.ts` adds browser behavior only: the menu, journey steps, reading progress, copying, and sharing.
 - `src/data/` holds the content. `src/data/kjv/passages.json` holds the full KJV text of John, Luke 15, and Luke 23.
+- `src/service-worker.js` saves every page on the visitor's device for offline reading. The build fills in the file list and writes it to `dist/sw.js`.
+- Fonts are served from `public/fonts/`, so pages look right offline and nothing is requested from Google.
 - The build fails if a page refers to a verse, story, or question that does not exist.
 
 ### Adding a Question or Story
@@ -57,6 +59,20 @@ npm run build
 1. Add it to `src/data/topics.ts` or `src/data/stories.ts`.
 2. Copy an existing page such as `can-god-forgive-me.html`, then change its title, description, and `data-page` (`topic:<id>` or `story:<id>`). Name the file `<id>.html` for a question or `story-<id>.html` for a story.
 3. Run `npm run og` to draw its link-preview image (needs Google Chrome).
+
+## Offline Reading and Installing
+
+- The first visit saves every page, including all 21 days of John. A new page is included automatically; there is no list to update.
+- Online, pages always come from the internet. Saved copies are used only when there is no connection or the server has an error.
+- Each deploy that changes any saved file makes one complete new set, then deletes the old one.
+- `offline.html` is shown when a page is not saved. It is kept out of the sitemap and search results.
+- The service worker runs only in a build, not in `npm run dev`. To try it: `npm run build`, then `npm run preview`.
+- `public/manifest.webmanifest` holds the app name, colors, and icons. Run `npm run icons` to redraw the icons from `scripts/icons.mjs` (needs Google Chrome).
+- Do not delete or rename `sw.js` on the live site. Returning visitors' browsers look for it at that address.
+
+## Crisis Note
+
+`renderCrisisHelp()` in `src/render.ts` is the only copy. It appears near the top of Talk With Us, Honest Questions, the offline page, and each question with `showCrisisHelp: true` in `src/data/topics.ts`.
 
 ## Pages
 
@@ -74,6 +90,8 @@ npm run build
 - New Believer Next Steps: `next-steps.html`
 - Talk With Us: `talk.html`
 - About: `about.html`
+- Add to Your Phone: `add-to-phone.html`
+- Offline: `offline.html`
 
 ## GitHub Pages
 
@@ -88,4 +106,6 @@ npm run build
 - No accounts
 - No backend
 - Reflections and progress use localStorage only, and only when the visitor chooses to save them
+- Pages are saved on the visitor's own device for offline reading; nothing about them is sent anywhere
+- No requests to other companies' servers when a page loads
 - Contact links open the visitor's own email app; the site sends nothing itself

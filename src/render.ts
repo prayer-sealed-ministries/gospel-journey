@@ -49,6 +49,7 @@ const footerNav: NavItem[] = [
   { page: 'next-steps', href: './next-steps.html', label: 'New Believer Next Steps' },
   { page: 'talk', href: './talk.html', label: 'Talk With Us' },
   { page: 'about', href: './about.html', label: 'About &amp; Privacy' },
+  { page: 'add-to-phone', href: './add-to-phone.html', label: 'Add to Your Phone' },
 ];
 
 const storyHref = (id: string) => `./story-${id}.html`;
@@ -133,7 +134,12 @@ function renderPrayerCard(prayer: string): string {
 function renderCrisisHelp(): string {
   return `
     <aside class="crisis-note" aria-label="Help right now">
-      <p><strong>If you are thinking about ending your life, please talk to someone right now.</strong> In the United States, call or text <a href="tel:988">988</a> at any hour. In other countries, find a number at <a href="https://findahelpline.com/">findahelpline.com</a>. If you are in immediate danger, call your local emergency number. Your life matters to God, and it matters to us.</p>
+      <p><strong>If you are thinking about ending your life, please talk to someone right now.</strong></p>
+      <p class="crisis-actions">
+        <a class="button button-ghost" href="tel:988">Call 988</a>
+        <a class="button button-ghost" href="sms:988">Text 988</a>
+      </p>
+      <p>In the United States, call or text <a href="tel:988">988</a> at any hour. In other countries, find a number at <a href="https://findahelpline.com/">findahelpline.com</a>. If you are in immediate danger, call your local emergency number. Your life matters to God, and it matters to us.</p>
     </aside>`;
 }
 
@@ -496,6 +502,7 @@ function pageAbout(): string {
         <h2>Privacy</h2>
         <p>No tracking, no analytics, no accounts, and no personal data collection by default.</p>
         <p>Your place in the journey, your reflections, and your reading progress are stored only in this browser, and only if you choose to save them.</p>
+        <p>So that you can read without the internet, this site saves a copy of its pages on your own device. The copy stays there, and it tells us nothing about you. You can remove it at any time by clearing this site's data in your browser settings.</p>
         <p>If you email us, we see only what you choose to send.</p>
       </article>
       <article class="verse-card share-card">
@@ -586,6 +593,7 @@ function pageQuestions(): string {
     <section class="section-pad" aria-labelledby="questions-title">
       <h1 id="questions-title">What Brings You Here?</h1>
       <p class="section-lead">You do not have to be religious to ask, and you do not have to pretend. Start with the one that sounds like you.</p>
+      ${renderCrisisHelp()}
       ${renderPathCards(topicCards())}
       <div class="page-actions">
         <a class="button button-primary" href="./talk.html">Ask Your Own Question</a>
@@ -602,7 +610,7 @@ function pageTopic(topic: Topic): string {
       <p class="back-link"><a href="./questions.html">Honest Questions</a></p>
       <h1 id="topic-title">${topic.title}</h1>
       <p class="section-lead">${topic.lead}</p>
-      ${topic.crisisHelp === 'top' ? renderCrisisHelp() : ''}
+      ${topic.showCrisisHelp ? renderCrisisHelp() : ''}
       ${topic.sections
         .map(
           (section) => `
@@ -614,7 +622,6 @@ function pageTopic(topic: Topic): string {
         )
         .join('')}
       ${renderPrayerCard(topic.prayer)}
-      ${topic.crisisHelp === 'end' ? renderCrisisHelp() : ''}
       <h2>Where to Go from Here</h2>
       ${renderPathCards(
         [
@@ -680,6 +687,7 @@ function pageTalk(): string {
   return `
     <section class="section-pad" aria-labelledby="talk-title">
       <h1 id="talk-title">Talk With Us</h1>
+      ${renderCrisisHelp()}
       <p class="section-lead">You were never meant to do this alone. If you trusted Christ, have a question, or need someone to pray for you, write to us. A person will read it.</p>
       ${renderPathCards(
         Object.values(CONTACT_LINKS).map((link) => ({ href: link.href, title: link.label, text: link.description })),
@@ -691,7 +699,60 @@ function pageTalk(): string {
         <p id="copy-email-status" class="small-note" aria-live="polite"></p>
         <p class="note">The buttons above open your own email app, and nothing is sent until you press send. Your message goes to Prayer Sealed Ministries, a small Christian ministry in Tallahassee, Florida. Share only what you are comfortable sharing. We may not be able to answer right away.</p>
       </article>
+    </section>
+  `;
+}
+
+function pageAddToPhone(): string {
+  return `
+    <section class="section-pad" aria-labelledby="phone-title">
+      <h1 id="phone-title">Add to Your Phone</h1>
+      <p class="section-lead">Keep Gospel Journey on your Home Screen. It opens like an app, and every page can be read without the internet, including all 21 days of John.</p>
+      <div class="step-cards">
+        <article class="content-card">
+          <h2>iPhone</h2>
+          <ol>
+            <li>Open <strong>gospel.prayersealed.org</strong> in Safari.</li>
+            <li>Tap the <strong>Share</strong> button, a square with an arrow pointing up. If you do not see it, tap the button with three dots first, then tap Share.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>. If it is not in the list, tap Edit Actions at the bottom and add it.</li>
+            <li>If you see <strong>Open as Web App</strong>, make sure it is turned on.</li>
+            <li>Tap <strong>Add</strong>.</li>
+          </ol>
+        </article>
+        <article class="content-card">
+          <h2>Android</h2>
+          <ol>
+            <li>Open <strong>gospel.prayersealed.org</strong> in Chrome.</li>
+            <li>Tap the button with <strong>three dots</strong> beside the address bar.</li>
+            <li>Tap <strong>Install and create shortcut</strong>. On some phones it says <strong>Add to Home screen</strong>.</li>
+            <li>Tap <strong>Install</strong>, then follow the steps on the screen.</li>
+          </ol>
+        </article>
+      </div>
+      <h2>Before You Go Offline</h2>
+      <p class="section-lead">Open Gospel Journey once from its new icon while you still have internet, and give it a minute to save the pages. When you are online, you will always see the newest version.</p>
+      <p id="offline-status" class="core-line" aria-live="polite"></p>
+      <p class="note">It is free. There is no account, it sends no notifications, and it does not track you. To remove it, delete the icon the way you would delete any app.</p>
+    </section>
+  `;
+}
+
+function pageOffline(): string {
+  const list = (items: { href: string; label: string }[]) =>
+    `<ul>${items.map((item) => `<li><a href="${item.href}">${item.label}</a></li>`).join('')}</ul>`;
+  const fromCards = (cards: PathCard[]) => list(cards.map((card) => ({ href: card.href, label: card.title })));
+  return `
+    <section class="section-pad" aria-labelledby="offline-title">
+      <h1 id="offline-title">You Are Offline</h1>
+      <p class="section-lead">There is no internet right now, and this page is not saved on your device. The pages below are saved, and you can read them now.</p>
+      <div class="page-actions"><a class="button button-primary" href="">Try Again</a></div>
       ${renderCrisisHelp()}
+      <p class="note">Calls and texts can still work without the internet when your phone has a signal.</p>
+      <div class="saved-pages">
+        <section><h2>Start Here</h2>${list([{ href: './index.html', label: 'Home' }, ...footerNav])}</section>
+        <section><h2>Meet Jesus</h2>${fromCards(storyCards())}</section>
+        <section><h2>Honest Questions</h2>${fromCards(topicCards())}</section>
+      </div>
     </section>
   `;
 }
@@ -710,6 +771,8 @@ const STATIC_PAGES: Record<string, () => string> = {
   'scripture-library': pageScriptureLibrary,
   'prayer-response': pagePrayerResponse,
   talk: pageTalk,
+  'add-to-phone': pageAddToPhone,
+  offline: pageOffline,
   about: pageAbout,
 };
 

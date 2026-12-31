@@ -88,8 +88,8 @@ export type Topic = {
   sections: { heading: string; body: string[]; verseIds: string[] }[];
   prayer: string;
   relatedStoryId: string;
-  /** Where to show crisis-line details, on pages people may reach in despair. */
-  crisisHelp: 'top' | 'end' | 'none';
+  /** Show crisis-line details near the top, on pages people may reach in despair. */
+  showCrisisHelp: boolean;
 };
 
 export type ReadingDay = {

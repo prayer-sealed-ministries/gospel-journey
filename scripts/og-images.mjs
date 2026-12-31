@@ -31,7 +31,7 @@ const card = (title) => `<!doctype html><meta charset="utf-8">
 <h1>${title}</h1><p>Gospel Journey &nbsp;·&nbsp; gospel.prayersealed.org</p>`;
 
 try {
-  for (const file of readdirSync(root).filter((name) => name.endsWith('.html'))) {
+  for (const file of readdirSync(root).filter((name) => name.endsWith('.html') && name !== 'offline.html')) {
     const title = readFileSync(join(root, file), 'utf8').match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
     const heading = file === 'index.html' ? 'Who Is Jesus, and Why Did He Come?' : title.replace(' | Gospel Journey', '');
     const source = join(work, file);
