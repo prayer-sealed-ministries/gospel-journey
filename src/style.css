@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* clear the sticky header */
 }
 
 body {
@@ -275,6 +276,19 @@ main {
   font-size: 1.12rem;
 }
 
+/* Interior pages have left-aligned headings; keep their text on the same edge. */
+.section-lead,
+.note,
+.small-note {
+  margin-inline: 0;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -502,6 +516,10 @@ blockquote {
   gap: 0.65rem;
 }
 
+.clarity-grid {
+  align-items: start;
+}
+
 .clarity-card summary {
   cursor: pointer;
   font-size: 1.15rem;
@@ -519,7 +537,8 @@ blockquote {
 }
 
 .progress-pill {
-  display: inline-block;
+  display: flex;
+  align-items: center;
   padding: 0.5rem 0.8rem;
   border: 1px solid rgba(214, 223, 232, 0.44);
   border-radius: 999px;
@@ -638,14 +657,44 @@ textarea::placeholder {
 .library-theme-grid,
 .prayer-prompt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  align-items: start;
   gap: 1.35rem;
   margin: 2rem 0 2.5rem;
 }
 
-.library-theme-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+.library-items {
+  display: grid;
+  gap: 1rem;
+}
+
+.card-verses {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-verses li {
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--accent-deep);
+}
+
+.verse-ref,
+.verse-text {
+  display: block;
+}
+
+.verse-ref {
+  color: var(--accent-deep);
+}
+
+.verse-card > :last-child,
+.content-card > :last-child,
+.response-prayer-card > :last-child,
+.main-truth-card > :last-child,
+.prayer-prompt-card > :last-child {
+  margin-bottom: 0;
 }
 
 .identity-card h2,
@@ -654,18 +703,6 @@ textarea::placeholder {
 .library-theme-card h2,
 .prayer-prompt-card h2 {
   font-size: 1.3rem;
-}
-
-.identity-card:focus-visible,
-.main-truth-card:focus-visible,
-.truth-card:focus-visible,
-.why-saving-card:focus-visible,
-.timeline-stop:focus-visible,
-.response-prayer-card:focus-visible,
-.next-step-card:focus-visible,
-.library-theme-card:focus-visible,
-.prayer-prompt-card:focus-visible {
-  box-shadow: 0 0 0 4px var(--focus), var(--shadow);
 }
 
 .plain-meaning {
@@ -681,10 +718,15 @@ textarea::placeholder {
   background: var(--panel-strong);
 }
 
-.main-truth-card,
 .response-prayer-card {
-  max-width: 700px;
-  margin: 2rem auto 2.5rem;
+  max-width: 74ch;
+  margin: 2rem 0 2.5rem;
+}
+
+.main-truth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .truth-card {
@@ -708,6 +750,10 @@ textarea::placeholder {
 
 .response-buttons-grid .button {
   width: 100%;
+}
+
+.response-guidance a {
+  white-space: nowrap;
 }
 
 .response-guidance {
@@ -817,7 +863,6 @@ textarea::placeholder {
 }
 
 .library-item {
-  margin-top: 1rem;
   padding: 1.1rem;
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-soft);
@@ -838,7 +883,7 @@ textarea::placeholder {
   display: grid;
   gap: 1.2rem;
   margin-top: 2rem;
-  padding: 2.2rem max(1rem, calc((100vw - 1100px) / 2)) 2.8rem;
+  padding: 2.2rem max(1rem, calc((100% - 1100px) / 2 + 1.4rem)) 2.8rem;
   border-top: 1px solid var(--border);
   color: var(--text-light);
   background: rgba(8, 16, 25, 0.92);
@@ -900,7 +945,109 @@ textarea::placeholder {
   }
 }
 
+/*
+ * Card grids: each card spans the parent's row tracks via subgrid, so titles,
+ * summaries, and verses line up across a row and cards in a row match in height.
+ */
+@media (min-width: 720px) {
+  .header-shell {
+    padding-inline: 1.4rem;
+  }
+
+  .identity-cards-grid,
+  .why-saving-grid,
+  .next-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .identity-card,
+  .why-saving-card,
+  .next-step-card,
+  .identity-cards-grid .main-truth-card {
+    grid-row: span 3;
+    margin-bottom: 1.35rem;
+  }
+
+  .identity-card,
+  .why-saving-card,
+  .next-step-card {
+    display: grid;
+    grid-template-rows: subgrid;
+  }
+
+  /* Grid items do not collapse margins, so drop the doubled one. */
+  .identity-card p,
+  .why-saving-card p,
+  .next-step-card p {
+    margin-top: 0;
+  }
+
+  .truth-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .library-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .library-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 3rem;
+  }
+}
+
 @media (min-width: 980px) {
+  .identity-cards-grid,
+  .next-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: auto auto 1fr;
+  }
+
+  .prayer-prompt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .prayer-prompt-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+
+  .prayer-prompt-card p,
+  .prayer-prompt-card blockquote {
+    margin-top: 0;
+  }
+
+  .identity-cards-grid .main-truth-card {
+    padding: 2.5rem;
+  }
+
+  .identity-cards-grid .main-truth-card blockquote {
+    font-size: 1.4rem;
+  }
+
+  /* The closing card is double width, which fills the last row of the grid. */
+  .identity-cards-grid .main-truth-card,
+  .next-step-card:last-child {
+    grid-column: span 2;
+  }
+
+  .next-step-card:last-child .card-verses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .journey-preview {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
   .menu-button {
     display: none;
   }
@@ -926,6 +1073,12 @@ textarea::placeholder {
   }
 }
 
+@media (max-width: 719px) {
+  .journey-preview .journey-link:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 560px) {
   .section-pad {
     padding-top: 3rem;
@@ -939,6 +1092,7 @@ textarea::placeholder {
   }
 
   .hero-actions,
+  .page-actions,
   .step-actions {
     align-items: stretch;
     flex-direction: column;

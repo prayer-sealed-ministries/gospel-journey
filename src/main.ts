@@ -9,6 +9,7 @@ import { RESPONSE_OPTIONS } from './data/respondOptions';
 import { SCARLET_THREAD_STOPS } from './data/scarletThread';
 import { SCRIPTURES, getScriptureById } from './data/scriptures';
 import { WHY_NEED_SAVING_SECTIONS } from './data/whyNeedSaving';
+import type { SectionPoint } from './types';
 
 const STORAGE_KEYS = {
   progress: 'gospel-journey-progress-step',
@@ -55,10 +56,13 @@ const primaryNav: NavItem[] = [
 const footerNav: NavItem[] = [
   { href: './journey.html', label: 'Start the Journey', page: 'journey' },
   { href: './who-is-jesus.html', label: 'Who Is Jesus?', page: 'who-is-jesus' },
+  { href: './why-saving.html', label: 'Why Do I Need Saving?', page: 'why-saving' },
   { href: './scarlet-thread.html', label: 'The Scarlet Thread', page: 'scarlet-thread' },
   { href: './respond.html', label: 'Ready to Respond?', page: 'respond' },
   { href: './next-steps.html', label: 'New Believer Next Steps', page: 'next-steps' },
   { href: './scripture-library.html', label: 'Scripture Library', page: 'scripture-library' },
+  { href: './prayer-response.html', label: 'Turn Scripture Into Prayer', page: 'prayer-response' },
+  { href: './about.html', label: 'About &amp; Privacy', page: 'about' },
 ];
 
 const scriptureList = (ids: string[]) =>
@@ -69,7 +73,26 @@ const scriptureList = (ids: string[]) =>
     })
     .join('');
 
-
+function renderPointCard(point: SectionPoint, className: string): string {
+  return `
+    <article class="${className}">
+      <h2>${point.title}</h2>
+      <p>${point.summary}</p>
+      <ul class="card-verses">
+        ${point.verseIds
+          .map((id) => {
+            const s = getScriptureById(id);
+            return `
+              <li>
+                <strong class="verse-ref">${s.reference}</strong>
+                <span class="verse-text">${s.text}</span>
+                <span class="plain-meaning">${s.plainMeaning}</span>
+              </li>`;
+          })
+          .join('')}
+      </ul>
+    </article>`;
+}
 
 function renderNav(items: NavItem[]): string {
   return items
@@ -94,13 +117,13 @@ function pageHome(): string {
         <a class="button button-ghost" href="./who-is-jesus.html">Who Is Jesus?</a>
       </div>
       <div class="journey-preview" aria-label="Journey preview">
-        <a href="./journey.html?step=0" class="journey-link" tabindex="0" aria-label="Start at: God Created Us for Relationship">Created for God</a>
-        <a href="./journey.html?step=1" class="journey-link" tabindex="0" aria-label="Start at: Sin Broke That Relationship">Separated by Sin</a>
-        <a href="./journey.html?step=2" class="journey-link" tabindex="0" aria-label="Start at: God Promised a Savior">Promised a Savior</a>
-        <a href="./journey.html?step=3" class="journey-link" tabindex="0" aria-label="Start at: Jesus Came">Jesus Came</a>
-        <a href="./journey.html?step=4" class="journey-link" tabindex="0" aria-label="Start at: Jesus Died for Our Sins">Jesus Died</a>
-        <a href="./journey.html?step=5" class="journey-link" tabindex="0" aria-label="Start at: Jesus Rose Again">Jesus Rose</a>
-        <a href="./journey.html?step=6" class="journey-link" tabindex="0" aria-label="Start at: We Respond by Faith">Respond by Faith</a>
+        <a href="./journey.html?step=0" class="journey-link" aria-label="Start at: God Created Us for Relationship">Created for God</a>
+        <a href="./journey.html?step=1" class="journey-link" aria-label="Start at: Sin Broke That Relationship">Separated by Sin</a>
+        <a href="./journey.html?step=2" class="journey-link" aria-label="Start at: God Promised a Savior">Promised a Savior</a>
+        <a href="./journey.html?step=3" class="journey-link" aria-label="Start at: Jesus Came">Jesus Came</a>
+        <a href="./journey.html?step=4" class="journey-link" aria-label="Start at: Jesus Died for Our Sins">Jesus Died</a>
+        <a href="./journey.html?step=5" class="journey-link" aria-label="Start at: Jesus Rose Again">Jesus Rose</a>
+        <a href="./journey.html?step=6" class="journey-link" aria-label="Start at: We Respond by Faith">Respond by Faith</a>
       </div>
       <article class="verse-card key-verse">
         <h2>Key Verse</h2>
@@ -191,22 +214,11 @@ function pageJesus(): string {
       <h1 id="jesus-title">Who Is Jesus?</h1>
       <p class="section-lead">Jesus is not merely a teacher, prophet, or moral example. He is the Son of God, the promised Savior, crucified for sinners, risen from the dead, and Lord of all.</p>
       <div class="identity-cards-grid">
-        ${JESUS_IDENTITY_SECTIONS.map((point) => `
-          <article class="identity-card" tabindex="0" aria-label="${point.title}">
-            <h2>${point.title}</h2>
-            <p>${point.summary}</p>
-            <ul class="verse-list">
-              ${point.verseIds.map(id => {
-                const s = getScriptureById(id);
-                return `<li><strong>${s.reference}</strong> — ${s.text}<br><span class="plain-meaning">${s.plainMeaning}</span></li>`;
-              }).join('')}
-            </ul>
-          </article>
-        `).join('')}
-      </div>
-      <div class="main-truth-card" tabindex="0" aria-label="Main truth about Jesus">
-        <h2>Main Truth</h2>
-        <blockquote>Jesus is not merely a teacher, prophet, or moral example. He is the Son of God, the promised Savior, crucified for sinners, risen from the dead, and Lord of all.</blockquote>
+        ${JESUS_IDENTITY_SECTIONS.map((point) => renderPointCard(point, 'identity-card')).join('')}
+        <div class="main-truth-card">
+          <h2>Main Truth</h2>
+          <blockquote>Jesus is not merely a teacher, prophet, or moral example. He is the Son of God, the promised Savior, crucified for sinners, risen from the dead, and Lord of all.</blockquote>
+        </div>
       </div>
     </section>
   `;
@@ -218,23 +230,12 @@ function pageWhySaving(): string {
       <h1 id="why-saving-title">Why Do I Need Saving?</h1>
       <p class="section-lead">Sin is serious, grace is greater, and Jesus is sufficient. The Gospel is not "try harder"—it is "Jesus has done what you could not do."</p>
       <div class="truth-cards-grid">
-        <article class="truth-card" tabindex="0">Religion says: <strong>Do enough.</strong><br>The Gospel says: <strong>Jesus has done what you could not do.</strong></article>
-        <article class="truth-card" tabindex="0">Salvation is not earned. <strong>It is received.</strong></article>
-        <article class="truth-card" tabindex="0">Grace is not God ignoring sin. <strong>Grace is God providing a Savior.</strong></article>
+        <article class="truth-card">Religion says: <strong>Do enough.</strong><br>The Gospel says: <strong>Jesus has done what you could not do.</strong></article>
+        <article class="truth-card">Salvation is not earned. <strong>It is received.</strong></article>
+        <article class="truth-card">Grace is not God ignoring sin. <strong>Grace is God providing a Savior.</strong></article>
       </div>
       <div class="why-saving-grid">
-        ${WHY_NEED_SAVING_SECTIONS.map(point => `
-          <article class="why-saving-card" tabindex="0" aria-label="${point.title}">
-            <h2>${point.title}</h2>
-            <p>${point.summary}</p>
-            <ul class="verse-list">
-              ${point.verseIds.map(id => {
-                const s = getScriptureById(id);
-                return `<li><strong>${s.reference}</strong> — ${s.text}<br><span class="plain-meaning">${s.plainMeaning}</span></li>`;
-              }).join('')}
-            </ul>
-          </article>
-        `).join('')}
+        ${WHY_NEED_SAVING_SECTIONS.map((point) => renderPointCard(point, 'why-saving-card')).join('')}
       </div>
     </section>
   `;
@@ -250,7 +251,7 @@ function pageScarletThread(): string {
         <div class="scarlet-line" aria-hidden="true"></div>
         <ol class="timeline-list">
           ${SCARLET_THREAD_STOPS.map((stop, index) => `
-            <li class="timeline-stop" tabindex="0" aria-label="${stop.title}">
+            <li class="timeline-stop">
               <div class="timeline-dot"></div>
               <article class="timeline-card">
                 <div class="timeline-header">
@@ -281,7 +282,7 @@ function pageRespond(): string {
     <section class="section-pad" aria-labelledby="respond-title">
       <h1 id="respond-title">Ready to Respond?</h1>
       <p class="section-lead">If you understand that you have sinned, believe that Jesus died for your sins and rose again, and want to trust Him as your Savior, you can call on Him now.</p>
-      <article class="response-prayer-card" tabindex="0">
+      <article class="response-prayer-card">
         <h2>Prayer of Response</h2>
         <blockquote>Lord Jesus, I know that I have sinned and need forgiveness. I believe You died for my sins and rose again. I cannot save myself. I trust You as my Savior and Lord. Please forgive me, make me new, and lead my life from this day forward. Amen.</blockquote>
         <p class="note">This prayer is not a formula or magic words. What matters is sincere faith in Jesus Christ.</p>
@@ -304,18 +305,11 @@ function pageNextSteps(): string {
       <h1 id="next-steps-title">I Trusted Christ. What Now?</h1>
       <p class="section-lead">You are not saved by growing perfectly. You grow because Christ has saved you.</p>
       <div class="next-steps-grid">
-        ${NEXT_STEPS.map(step => `
-          <article class="next-step-card" tabindex="0" aria-label="${step.title}">
-            <h2>${step.title}</h2>
-            <p>${step.summary}</p>
-            <ul class="verse-list">
-              ${step.verseIds.map(id => {
-                const s = getScriptureById(id);
-                return `<li><strong>${s.reference}</strong> — ${s.text}<br><span class="plain-meaning">${s.plainMeaning}</span></li>`;
-              }).join('')}
-            </ul>
-          </article>
-        `).join('')}
+        ${NEXT_STEPS.map((step) => renderPointCard(step, 'next-step-card')).join('')}
+      </div>
+      <div class="page-actions">
+        <a class="button button-primary" href="./scripture-library.html">Open the Scripture Library</a>
+        <a class="button button-ghost" href="./prayer-response.html">Turn Scripture Into Prayer</a>
       </div>
     </section>
   `;
@@ -329,8 +323,9 @@ function pageScriptureLibrary(): string {
       <p class="translation-banner">Scripture translation default: KJV. Loaded passages: ${SCRIPTURES.length}.</p>
       <div class="library-theme-grid">
         ${SCRIPTURE_LIBRARY.map(theme => `
-          <article class="library-theme-card" tabindex="0" aria-label="${theme.theme}">
+          <article class="library-theme-card">
             <h2>${theme.theme}</h2>
+            <div class="library-items">
             ${theme.scriptureIds.map(id => {
               const s = getScriptureById(id);
               return `
@@ -343,6 +338,7 @@ function pageScriptureLibrary(): string {
                 </div>
               `;
             }).join('')}
+            </div>
           </article>
         `).join('')}
       </div>
@@ -357,7 +353,7 @@ function pagePrayerResponse(): string {
       <p class="section-lead">Respond to God's Word personally with faith and honesty.</p>
       <div class="prayer-prompt-grid">
         ${PRAYER_PROMPTS.map(prompt => `
-          <article class="prayer-prompt-card" tabindex="0" aria-label="${prompt.title}">
+          <article class="prayer-prompt-card">
             <h2>${prompt.title}</h2>
             <p><strong>${prompt.verse}</strong></p>
             <blockquote>${prompt.verseText}</blockquote>
@@ -473,7 +469,9 @@ function setupJourneyPage(): void {
     return;
   }
 
-  let currentStep = Number.parseInt(localStorage.getItem(STORAGE_KEYS.progress) ?? '0', 10);
+  // A ?step=N link (used on the home page) wins over saved progress.
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let currentStep = Number.parseInt(requestedStep ?? localStorage.getItem(STORAGE_KEYS.progress) ?? '0', 10);
 
   if (Number.isNaN(currentStep) || currentStep < 0 || currentStep >= GOSPEL_STEPS.length) {
     currentStep = 0;
@@ -601,7 +599,11 @@ function setupResponsePage(): void {
       const key = button.dataset.response as keyof typeof RESPONSE_OPTIONS;
       const guidance = document.querySelector<HTMLElement>('#response-guidance');
       if (guidance) {
-        guidance.textContent = RESPONSE_OPTIONS[key] ?? 'Keep walking through Scripture one step at a time.';
+        const option = RESPONSE_OPTIONS[key];
+        const link = document.createElement('a');
+        link.href = option.href;
+        link.textContent = option.linkLabel;
+        guidance.replaceChildren(`${option.text} `, link);
       }
     });
   });

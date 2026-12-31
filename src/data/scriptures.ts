@@ -318,6 +318,14 @@ export const SCRIPTURES: Scripture[] = [
     translation: 'KJV',
   },
   {
+    id: 'phil-4-6',
+    reference: 'Philippians 4:6',
+    text: 'Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.',
+    theme: 'Prayer',
+    plainMeaning: 'Instead of worrying, bring everything to God in prayer with thanks.',
+    translation: 'KJV',
+  },
+  {
     id: 'ps-51-10',
     reference: 'Psalm 51:10',
     text: 'Create in me a clean heart, O God; and renew a right spirit within me.',

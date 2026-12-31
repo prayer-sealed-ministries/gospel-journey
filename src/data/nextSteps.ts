@@ -9,12 +9,12 @@ export const NEXT_STEPS: NextStep[] = [
   {
     title: 'Pray Honestly Every Day',
     summary: 'Talk to God with honesty, gratitude, confession, and dependence.',
-    verseIds: ['john-15-5'],
+    verseIds: ['phil-4-6'],
   },
   {
     title: 'Tell Another Believer',
     summary: 'Share your decision with a mature Christian who can encourage you.',
-    verseIds: ['acts-2-41-42'],
+    verseIds: ['rom-10-9'],
   },
   {
     title: 'Find a Bible-Believing Church',
