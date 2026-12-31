@@ -4,6 +4,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'created-for-relationship',
     title: 'God Created Us for Relationship',
+    shortTitle: 'Created for God',
     mainIdea: 'You are not an accident. You were created by God and for God.',
     verseIds: ['gen-1-27', 'rev-4-11', 'john-3-16'],
     explanation:
@@ -15,6 +16,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'sin-broke-relationship',
     title: 'Sin Broke That Relationship',
+    shortTitle: 'Separated by Sin',
     mainIdea: 'Sin separates us from God, and we cannot fix that separation by being good enough.',
     verseIds: ['rom-3-23', 'isa-59-2', 'rom-6-23'],
     explanation:
@@ -26,6 +28,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'promised-a-savior',
     title: 'God Promised a Savior',
+    shortTitle: 'Promised a Savior',
     mainIdea: 'Jesus was not Plan B. From the beginning, God promised rescue.',
     verseIds: ['gen-3-15', 'isa-53-5-6', 'mic-5-2', 'john-5-39'],
     explanation:
@@ -37,6 +40,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'jesus-came',
     title: 'Jesus Came',
+    shortTitle: 'Jesus Came',
     mainIdea: 'Jesus is the promised Savior, fully God and fully man.',
     verseIds: ['john-1-1', 'john-1-14', 'matt-1-21', 'luke-19-10', 'col-1-15-20'],
     explanation:
@@ -47,6 +51,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'jesus-died',
     title: 'Jesus Died for Our Sins',
+    shortTitle: 'Jesus Died',
     mainIdea: 'Jesus took the punishment we deserved so we could be forgiven.',
     verseIds: ['rom-5-8', '1cor-15-3', '2cor-5-21', '1pet-2-24'],
     explanation:
@@ -59,6 +64,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'jesus-rose',
     title: 'Jesus Rose Again',
+    shortTitle: 'Jesus Rose',
     mainIdea: 'Jesus is alive, and salvation is found in Him.',
     verseIds: ['1cor-15-4', 'rom-10-9', 'john-11-25-26', '1pet-1-3'],
     explanation:
@@ -69,6 +75,7 @@ export const GOSPEL_STEPS: GospelStep[] = [
   {
     id: 'respond-by-faith',
     title: 'We Respond by Faith',
+    shortTitle: 'Respond by Faith',
     mainIdea: 'Salvation is received by grace through faith in Jesus Christ.',
     verseIds: ['john-1-12', 'rom-10-9-13', 'eph-2-8-9', 'acts-16-31'],
     explanation:

@@ -25,7 +25,7 @@ export const GOSPEL_CLARITY_CARDS: ClarityCard[] = [
   {
     title: 'What Is Repentance?',
     summary: 'Repentance is turning from sin toward God, agreeing with Him and receiving His mercy.',
-    scriptureIds: ['rom-10-9-13', 'rom-10-13'],
+    scriptureIds: ['acts-3-19', '2pet-3-9'],
   },
   {
     title: 'What Does It Mean to Be Born Again?',
